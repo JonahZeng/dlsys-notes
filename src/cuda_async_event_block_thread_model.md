@@ -94,12 +94,12 @@ void print_gpu_info(int device = 0) {
 ```
 
 思考：
-1. 如果thread的寄存器和block的shared memory占用过大，导致sm驻留的warp数量偏小，如何优化？</br>
+1. 如果thread的寄存器和block的shared memory占用过大，导致sm驻留的warp数量偏小，如何优化？
 
     驻留warp过小，导致memory延迟被暴漏出来，需先通过Nsight Compute来确定：
-    - 寄存器受限（Register Limited）--- 优化寄存器占用，减小临时变量，减小内联优化导致的寄存器占用，减小大数组放在寄存器上等措施</br>
-    - shared memory 受限（Shared Memory Limited）--- 减小tile，较小double buffer，等</br>
-    - arp 数量受限（Warp Limited）--- 先解决寄存器和shared memory占用，提升warp驻留数量</br>
+    - 寄存器受限（Register Limited）--- 优化寄存器占用，减小临时变量，减小内联优化导致的寄存器占用，减小大数组放在寄存器上等措施
+    - shared memory 受限（Shared Memory Limited）--- 减小tile，较小double buffer，等
+    - arp 数量受限（Warp Limited）--- 先解决寄存器和shared memory占用，提升warp驻留数量
     - block 数量受限（Block Limited）--- 调整kernel launch configure
 
     使用API查询最大blockDim:

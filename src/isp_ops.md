@@ -1,6 +1,7 @@
 # ISP常用算子
 
 ## PWL(piecewise linear)
+### 正向
 对于给定的递增`x`节点 \\([x_{1}, x_{2} \dots x_{k}]\\) ，有对应的`y`节点 \\([y_{1}, y_{2} \dots y_{k}]\\) :
 $$
 Out =
@@ -13,6 +14,7 @@ Out =
 \end{cases}
 $$
 
+### 反向
 反向传播求导，因为是输入输出是1对1的关系，所以对最终`Loss`的导数就是
 $$ \frac{\partial Loss}{\partial Out_{i}} * \frac{\partial Out_{i}}{\partial In_{i}} $$
 展开单独看后半部分：
