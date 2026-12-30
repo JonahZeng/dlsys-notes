@@ -70,8 +70,8 @@ __global__ void matmul(float* A, float* B, float* C, int m, int k, int n)
 
 ### 使用shared memory的tile方法
 这里注意到一个事实: k次乘法可以分为若干个局部乘法然后把结果累加起来，这样就可以避免shared memory不足问题，具体来说可以用如下图片示意：
-![tile1](./assets/tile_matmul_1.png)
-![tile2](./assets/tile_matmul_2.png)
+![tile1](../assets/tile_matmul_1.png)
+![tile2](../assets/tile_matmul_2.png)
 
 依次类推，每一次计算都是从AB矩阵搬运部分数据到shared memory，然后做依次局部乘法，把结果累加起来。
 ```cpp
